@@ -10,7 +10,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.AIDLProject">
 
-        <!-- ✅ Correct Launcher Activity -->
+        <!--  Correct Launcher Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -22,7 +22,7 @@
 
         </activity>
 
-        <!-- ✅ Your AIDL Service -->
+        <!--  Your AIDL Service -->
         <service
             android:name=".CalculatorService"
             android:exported="true">

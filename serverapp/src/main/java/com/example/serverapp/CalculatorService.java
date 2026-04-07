@@ -36,7 +36,7 @@ public class CalculatorService extends Service {
 
     @Override
     public IBinder onBind(Intent intent) {
-        Log.d("SERVER", "Service Bound ✅");
+        Log.d("SERVER", "Service Bound ");
         return binder;
     }
 }

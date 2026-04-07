@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void onServiceDisconnected(ComponentName name) {
-            Log.d("CLIENT", "Service Disconnected ❌");
+            Log.d("CLIENT", "Service Disconnected ");
             calculator = null;
         }
     };
@@ -52,23 +52,14 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("CLIENT", "Binding Service...");
 
-        // 🔥 Intent to connect to server app
+        // Intent to connect to server app
         Intent intent = new Intent("com.example.calculator.CALC_SERVICE");
 
         // VERY IMPORTANT → server app package name
         intent.setPackage("com.example.serverapp");
 
-        // 🔥 Actual connection happens here
+        // Actual connection happens here
         bindService(intent, connection, Context.BIND_AUTO_CREATE);
-//        Intent intent = new Intent();
-//
-//// 🔥 DIRECT LINK (NO intent-filter dependency)
-//        intent.setClassName(
-//                "com.example.serverapp",
-//                "com.example.serverapp.CalculatorService"
-//        );
-//
-//        bindService(intent, connection, Context.BIND_AUTO_CREATE);
     }
 
     // 🔹 Step 4: Unbind (good practice)
