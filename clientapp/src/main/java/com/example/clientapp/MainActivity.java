@@ -30,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
 
             try {
                 // 🔥 Call remote method
-                int result = calculator.add(10, 5);
+                int result = calculator.add(10, 30);
 
                 Log.d("CLIENT", "Result = " + result);
             } catch (Exception e) {
@@ -52,23 +52,23 @@ public class MainActivity extends AppCompatActivity {
 
         Log.d("CLIENT", "Binding Service...");
 
-//        // 🔥 Intent to connect to server app
-//        Intent intent = new Intent("com.example.calculator.CALC_SERVICE");
-//
-//        // VERY IMPORTANT → server app package name
-//        intent.setPackage("com.example.serverapp");
-//
-//        // 🔥 Actual connection happens here
-//        bindService(intent, connection, Context.BIND_AUTO_CREATE);
-        Intent intent = new Intent();
+        // 🔥 Intent to connect to server app
+        Intent intent = new Intent("com.example.calculator.CALC_SERVICE");
 
-// 🔥 DIRECT LINK (NO intent-filter dependency)
-        intent.setClassName(
-                "com.example.serverapp",
-                "com.example.serverapp.CalculatorService"
-        );
+        // VERY IMPORTANT → server app package name
+        intent.setPackage("com.example.serverapp");
 
+        // 🔥 Actual connection happens here
         bindService(intent, connection, Context.BIND_AUTO_CREATE);
+//        Intent intent = new Intent();
+//
+//// 🔥 DIRECT LINK (NO intent-filter dependency)
+//        intent.setClassName(
+//                "com.example.serverapp",
+//                "com.example.serverapp.CalculatorService"
+//        );
+//
+//        bindService(intent, connection, Context.BIND_AUTO_CREATE);
     }
 
     // 🔹 Step 4: Unbind (good practice)

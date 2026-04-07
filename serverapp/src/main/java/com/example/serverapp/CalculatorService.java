@@ -8,8 +8,6 @@ import android.util.Log;
 
 import com.example.calculator.ICalculator;
 
-
-
 public class CalculatorService extends Service {
 
     private final ICalculator.Stub binder = new ICalculator.Stub() {
